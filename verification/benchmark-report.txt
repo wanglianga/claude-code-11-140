@@ -1,0 +1,40 @@
+==== 128 边长八叉树准备与更新代价基准 ====
+总耗时 788.637 ms | 最终节点 1433（叶 1254）| 占用格 248596 | 累计拆分 39618 / 合并 39439 | checksum 1509493587
+
+阶段 | 笔刷访问 | 变更 | 越界 | 存活节点 | 拆/并(增量) | 几何ms | 外露面 | 射线探测步
+准备：128 空域（单一根叶） | visit=0 | changed=0 | oob=0 | nodes=1 | split/merge=0/0 | geo=0.043ms | faces=0 | ray=-
+放置 64³ 实心盒 [-32,32)³ | visit=262144 | changed=262144 | oob=0 | nodes=73 | split/merge=37457/37448 | geo=45.162ms | faces=24576 | ray=-
+挖中心 24³ 封闭腔 [-12,12)³ | visit=13824 | changed=13824 | oob=0 | nodes=649 | split/merge=2024/1952 | geo=47.36ms | faces=28032 | ray=- | section=3.676ms(3520非空像素)
+反复补删格 (0,0,0)：补金格 #1 | visit=1 | changed=1 | oob=0 | nodes=673 | split/merge=3/0 | geo=35.423ms | faces=28038 | ray=38
+反复补删格 (0,0,0)：删除 #2 | visit=1 | changed=1 | oob=0 | nodes=649 | split/merge=0/3 | geo=32.814ms | faces=28032 | ray=38
+反复补删格 (0,0,0)：补金格 #3 | visit=1 | changed=1 | oob=0 | nodes=673 | split/merge=3/0 | geo=31.152ms | faces=28038 | ray=38
+反复补删格 (0,0,0)：删除 #4 | visit=1 | changed=1 | oob=0 | nodes=649 | split/merge=0/3 | geo=29.865ms | faces=28032 | ray=38
+反复补删格 (0,0,0)：补金格 #5 | visit=1 | changed=1 | oob=0 | nodes=673 | split/merge=3/0 | geo=32.121ms | faces=28038 | ray=38
+反复补删格 (0,0,0)：删除 #6 | visit=1 | changed=1 | oob=0 | nodes=649 | split/merge=0/3 | geo=32.834ms | faces=28032 | ray=38
+反复补删格 (0,0,0)：补金格 #7 | visit=1 | changed=1 | oob=0 | nodes=673 | split/merge=3/0 | geo=33.017ms | faces=28038 | ray=38
+反复补删格 (0,0,0)：删除 #8 | visit=1 | changed=1 | oob=0 | nodes=649 | split/merge=0/3 | geo=46.591ms | faces=28032 | ray=38
+反复补删格 (0,0,0)：补金格 #9 | visit=1 | changed=1 | oob=0 | nodes=673 | split/merge=3/0 | geo=47.058ms | faces=28038 | ray=38
+反复补删格 (0,0,0)：删除 #10 | visit=1 | changed=1 | oob=0 | nodes=649 | split/merge=0/3 | geo=42.297ms | faces=28032 | ray=38
+反复补删格 (0,0,0)：补金格 #11 | visit=1 | changed=1 | oob=0 | nodes=673 | split/merge=3/0 | geo=47.373ms | faces=28038 | ray=38
+反复补删格 (0,0,0)：删除 #12 | visit=1 | changed=1 | oob=0 | nodes=649 | split/merge=0/3 | geo=38.086ms | faces=28032 | ray=38 | section=3.267ms(3520非空像素)
+球笔拖划穿过工作域 +X 边界（8 个 dab, r=3） | visit=984 | changed=221 | oob=247 | nodes=1049 | split/merge=65/15 | geo=48.549ms | faces=28302 | ray=38
+球笔穿过实心盒表面 x=-32（r=3，换色+外补） | visit=110 | changed=110 | oob=0 | nodes=1433 | split/merge=54/6 | geo=48.388ms | faces=28354 | ray=38 | section=3.375ms(4096非空像素)
+
+射线探针（toggle-1，origin [-70,-20,-20] dir +X）: hit=[-32,-20,-20] face=[-1,0,0] steps=38
+
+
+ ✓ tests/scenario.test.ts (3 tests) 2318ms
+   ✓ 128 scenario vs dense reference > matches the dense volume cell-by-cell after every phase and records real costs 1004ms
+   ✓ 128 scenario vs dense reference > whole-box undo restores the exact empty tree checksum and redo rebuilds it 334ms
+   ✓ 128 scenario vs dense reference > persists and reopens the benchmark project through strict JSON validation 979ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  07:30:49
+   Duration  4.63s (transform 990ms, setup 0ms, collect 1.21s, tests 2.32s, environment 0ms, prepare 689ms)
+
+npm notice
+npm notice New major version of npm available! 10.9.2 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

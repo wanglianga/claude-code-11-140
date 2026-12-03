@@ -1,0 +1,18 @@
+services:
+  voxel-tunnel-studio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: voxel-tunnel-studio:latest
+    container_name: voxel-tunnel-studio
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    # The app is a static browser app; all project data lives in the browser's
+    # IndexedDB, so no database service or volume is required.
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
